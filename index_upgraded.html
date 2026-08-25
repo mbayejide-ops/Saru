@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorry, for everything</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root{
+  --pink:#ffb6d9;
+  --soft:#ffe8f3;
+  --white:rgba(255,255,255,.9);
+  --glass:rgba(255,255,255,.095);
+  --border:rgba(255,255,255,.20);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+html,body{min-height:100%;}
+
+body{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  position:relative;
+  isolation:isolate;
+  font-family:'Poppins','Segoe UI',sans-serif;
+  background:
+    radial-gradient(circle at 15% 20%,rgba(255,139,195,.20),transparent 28%),
+    radial-gradient(circle at 85% 75%,rgba(126,111,255,.20),transparent 30%),
+    linear-gradient(-45deg,#180c32,#32145a,#5b286f,#17102f);
+  background-size:100% 100%,100% 100%,400% 400%;
+  animation:bgShift 16s ease infinite;
+}
+
+body::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  background:
+    radial-gradient(circle at center,transparent 20%,rgba(0,0,0,.28) 100%);
+  pointer-events:none;
+}
+
+body::after{
+  content:"";
+  position:absolute;
+  width:55vmax;
+  height:55vmax;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(255,173,216,.13),transparent 68%);
+  filter:blur(20px);
+  animation:orb 10s ease-in-out infinite alternate;
+  pointer-events:none;
+  z-index:-1;
+}
+
+@keyframes bgShift{
+  0%,100%{background-position:0 0,0 0,0% 50%}
+  50%{background-position:0 0,0 0,100% 50%}
+}
+@keyframes orb{
+  from{transform:translate(-18vw,-8vh) scale(.9)}
+  to{transform:translate(18vw,8vh) scale(1.15)}
+}
+
+.particle{
+  position:absolute;
+  width:4px;height:4px;
+  border-radius:50%;
+  background:rgba(255,255,255,.7);
+  box-shadow:0 0 12px rgba(255,210,235,.9);
+  animation:float linear infinite;
+  pointer-events:none;
+}
+@keyframes float{
+  0%{transform:translate3d(0,110vh,0) scale(.4);opacity:0}
+  12%{opacity:.8}
+  88%{opacity:.7}
+  100%{transform:translate3d(var(--drift),-15vh,0) scale(1);opacity:0}
+}
+
+.card{
+  position:relative;
+  z-index:5;
+  width:min(520px,calc(100% - 30px));
+  padding:54px 42px 48px;
+  text-align:center;
+  border:1px solid var(--border);
+  border-radius:30px;
+  background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.055));
+  backdrop-filter:blur(22px) saturate(125%);
+  -webkit-backdrop-filter:blur(22px) saturate(125%);
+  box-shadow:
+    0 30px 90px rgba(0,0,0,.48),
+    inset 0 1px 0 rgba(255,255,255,.18),
+    0 0 55px rgba(255,124,190,.10);
+  transform-style:preserve-3d;
+  animation:cardIn 1.25s cubic-bezier(.2,.8,.2,1) both,
+            cardFloat 6s ease-in-out 1.3s infinite;
+}
+
+.card::before{
+  content:"";
+  position:absolute;
+  inset:1px;
+  border-radius:29px;
+  background:linear-gradient(120deg,rgba(255,255,255,.08),transparent 42%,rgba(255,174,220,.06));
+  pointer-events:none;
+}
+
+.card::after{
+  content:"";
+  position:absolute;
+  left:12%;
+  right:12%;
+  top:-35px;
+  height:80px;
+  background:rgba(255,147,207,.14);
+  filter:blur(35px);
+  border-radius:50%;
+  z-index:-1;
+}
+
+@keyframes cardIn{
+  from{opacity:0;transform:translateY(45px) scale(.94)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes cardFloat{
+  0%,100%{translate:0 0}
+  50%{translate:0 -7px}
+}
+
+.heart{
+  display:inline-block;
+  font-size:58px;
+  line-height:1;
+  margin-bottom:17px;
+  filter:drop-shadow(0 0 18px rgba(255,150,207,.5));
+  animation:heartBeat 1.7s ease-in-out infinite;
+}
+@keyframes heartBeat{
+  0%,100%{transform:scale(1)}
+  18%{transform:scale(1.14)}
+  30%{transform:scale(.97)}
+  42%{transform:scale(1.08)}
+}
+
+h1{
+  position:relative;
+  color:#fff;
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.2rem,7vw,3.05rem);
+  line-height:1.15;
+  letter-spacing:.4px;
+  margin-bottom:24px;
+  text-shadow:0 5px 25px rgba(0,0,0,.32);
+  animation:textIn .8s .45s both;
+}
+
+h1::after{
+  content:"";
+  display:block;
+  width:65px;height:1px;
+  margin:16px auto 0;
+  background:linear-gradient(90deg,transparent,var(--pink),transparent);
+  box-shadow:0 0 12px var(--pink);
+}
+
+.msg{
+  position:relative;
+  color:rgba(255,255,255,.87);
+  font-size:clamp(.92rem,3.3vw,1.05rem);
+  line-height:1.85;
+  margin:0 auto 13px;
+  letter-spacing:.25px;
+  animation:textIn .8s both;
+}
+.msg:nth-of-type(1){animation-delay:.7s}
+.msg:nth-of-type(2){animation-delay:.9s}
+.msg:nth-of-type(3){animation-delay:1.1s}
+
+.msg:nth-of-type(3){
+  color:#ffe4f1;
+  font-weight:600;
+}
+
+.love-line{
+  margin-top:28px;
+  color:#ffb9da;
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.35rem,5vw,1.65rem);
+  font-style:italic;
+  letter-spacing:1px;
+  text-shadow:0 0 20px rgba(255,112,181,.55);
+  animation:textIn .9s 1.4s both,loveGlow 2.3s ease-in-out 2.3s infinite;
+}
+
+@keyframes textIn{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes loveGlow{
+  0%,100%{text-shadow:0 0 15px rgba(255,112,181,.4)}
+  50%{text-shadow:0 0 28px rgba(255,112,181,.8)}
+}
+
+.petal{
+  position:absolute;
+  top:-10%;
+  z-index:2;
+  user-select:none;
+  pointer-events:none;
+  opacity:.75;
+  filter:drop-shadow(0 0 6px rgba(255,170,220,.25));
+  animation:petalFall linear infinite;
+}
+@keyframes petalFall{
+  0%{transform:translate3d(0,-10vh,0) rotate(0deg);opacity:0}
+  10%{opacity:.8}
+  50%{transform:translate3d(var(--sway),50vh,0) rotate(180deg)}
+  100%{transform:translate3d(calc(var(--sway) * -1),115vh,0) rotate(360deg);opacity:.05}
+}
+
+@media(max-width:520px){
+  .card{
+    padding:42px 23px 38px;
+    border-radius:25px;
+  }
+  .card::before{border-radius:24px}
+  .heart{font-size:50px}
+  h1{margin-bottom:20px}
+  .msg{line-height:1.72}
+  .love-line{margin-top:23px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    scroll-behavior:auto!important;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="card" id="card">
+  <div class="heart">💗</div>
+  <h1>Sorry, for everything</h1>
+
+  <p class="msg">KOSOM SARU AMI EISOB KORI SHUDHU TMY HARANOR VOYE.!</p>
+  <p class="msg">SOB KICHU SOJJHO KORTE PARBO BUT TMY CHARA THAKTE PARBO NAH.</p>
+  <p class="msg">I REALLY LOVE YOU SARU..</p>
+
+  <div class="love-line">i love you saru</div>
+</div>
+
+<script>
+const emojis = ["🌸","💮","🌷","✨","💗","✦"];
+const particleCount = 28;
+const petalCount = 22;
+
+for(let i=0;i<particleCount;i++){
+  const p=document.createElement("span");
+  p.className="particle";
+  p.style.left=Math.random()*100+"vw";
+  p.style.setProperty("--drift",(Math.random()*160-80)+"px");
+  p.style.animationDuration=(8+Math.random()*10)+"s";
+  p.style.animationDelay=(-Math.random()*15)+"s";
+  p.style.opacity=(.3+Math.random()*.6);
+  document.body.appendChild(p);
+}
+
+for(let i=0;i<petalCount;i++){
+  const petal=document.createElement("div");
+  petal.className="petal";
+  petal.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+  petal.style.left=Math.random()*100+"vw";
+  petal.style.setProperty("--sway",(Math.random()*180-90)+"px");
+  petal.style.animationDuration=(8+Math.random()*9)+"s";
+  petal.style.animationDelay=(-Math.random()*14)+"s";
+  petal.style.fontSize=(13+Math.random()*17)+"px";
+  document.body.appendChild(petal);
+}
+
+const card=document.getElementById("card");
+let raf;
+document.addEventListener("pointermove",(e)=>{
+  if(window.innerWidth<700) return;
+  cancelAnimationFrame(raf);
+  raf=requestAnimationFrame(()=>{
+    const x=(e.clientX/window.innerWidth-.5);
+    const y=(e.clientY/window.innerHeight-.5);
+    card.style.transform=`perspective(1100px) rotateX(${-y*3}deg) rotateY(${x*4}deg) translateY(-3px)`;
+  });
+});
+document.addEventListener("pointerleave",()=>{
+  card.style.transform="";
+});
+</script>
+</body>
+</html>
